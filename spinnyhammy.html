@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SQUUSHY Official 2026</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#a8edea,#fed6e3);
+text-align:center;
+transition:0.5s;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+.dark{
+background:linear-gradient(135deg,#1e1e1e,#333);
+color:white;
+}
+
+.loader{
+position:fixed;
+width:100%;
+height:100%;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+z-index:9999;
+animation:fadeOut 3s forwards;
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+90%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+
+header{
+padding:50px;
+background:white;
+}
+
+.dark header{background:#222;}
+
+h1{
+font-size:60px;
+color:#ff4d6d;
+animation:pop 2s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.section{
+background:white;
+margin:30px;
+padding:50px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.dark .section{background:#2c2c2c;}
+
+.btn{
+background:#ff4d6d;
+color:white;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+font-size:18px;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+background:#ff1e4d;
+}
+
+.progress-bar{
+width:80%;
+height:20px;
+background:#ddd;
+margin:20px auto;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:#ff4d6d;
+transition:0.3s;
+}
+
+.gallery img{
+width:200px;
+margin:15px;
+border-radius:15px;
+}
+
+.floating{
+position:fixed;
+width:15px;
+height:15px;
+background:rgba(255,255,255,0.5);
+border-radius:50%;
+animation:float 10s infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+footer{
+padding:20px;
+background:white;
+}
+
+.dark footer{background:#222;}
+
+</style>
+</head>
+
+<body>
+
+<div class="loader">💖 Loading SQUUSHY... 💖</div>
+
+<div class="floating" style="left:10%;animation-duration:8s;"></div>
+<div class="floating" style="left:50%;animation-duration:12s;"></div>
+<div class="floating" style="left:80%;animation-duration:10s;"></div>
+
+<header>
+<h1>SQUUSHY 💖</h1>
+<p>Handmade Happiness from Paper 🌱</p>
+<button class="btn" onclick="toggleMode()">Toggle Dark Mode 🌙</button>
+<h3>🛒 Cart: <span id="cart">0</span></h3>
+</header>
+
+<div class="section">
+<h2>✨ My Story</h2>
+<p>
+SQUUSHY started as my personal school project with one simple idea:
+to turn recycled paper into something meaningful.
+I wanted to create something that is fun, relaxing, and eco-friendly.
+</p>
+
+<p>
+What began as a simple experiment became a creative journey.
+Through SQUUSHY, I learned how imagination, patience, and effort
+can transform basic materials into something special.
+</p>
+</div>
+
+<div class="section">
+<h2>🌍 My Mission</h2>
+<p>
+My goal is to create eco-friendly handmade products
+that help students relax and improve focus.
+I believe creativity should be simple, affordable,
+and kind to the Earth.
+</p>
+</div>
+
+<div class="section">
+<h2>🌟 Why SQUUSHY is Special</h2>
+<p>
+SQUUSHY represents my creativity and innovation.
+I designed it to show that even recycled paper
+can become something meaningful and helpful.
+</p>
+
+<p>
+It turns stress into calmness
+and makes studying more enjoyable.
+One squeeze at a time.
+</p>
+</div>
+
+<div class="section gallery">
+<h2>🛍️ Product Gallery</h2>
+<img src="https://via.placeholder.com/200">
+<img src="https://via.placeholder.com/200">
+<img src="https://via.placeholder.com/200">
+<br>
+<button class="btn" onclick="addCart()">Buy Mini - ₹49</button>
+<button class="btn" onclick="addCart()">Buy Rainbow - ₹79</button>
+<button class="btn" onclick="checkout()">Go to Checkout</button>
+</div>
+
+<div class="section">
+<h2>🧠 Focus Power Game</h2>
+<h3 id="focusText">Focus Level: 0</h3>
+<div class="progress-bar">
+<div class="progress" id="progress"></div>
+</div>
+<h3 id="medal"></h3>
+<button class="btn" onclick="increaseFocus()">SQUEEZE!</button>
+</div>
+
+<div class="section">
+<h2>🎵 Relax Mode</h2>
+<button class="btn" onclick="playMusic()">Play Calm Music</button>
+<audio id="music">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="section">
+<h2>⭐ Testimonials</h2>
+<p>"This is such a creative idea!"</p>
+<p>"Very innovative and eco-friendly."</p>
+<p>"Impressive independent project."</p>
+</div>
+
+<div class="section">
+<h2>❓ FAQ</h2>
+<p><b>Is it eco-friendly?</b> Yes, it is made using recycled paper materials.</p>
+<p><b>Does it help focus?</b> Yes, squeezing it can reduce stress and improve calmness.</p>
+<p><b>Is this an independent project?</b> Yes, I designed and created SQUUSHY myself.</p>
+</div>
+
+<footer>
+SQUUSHY Official 2026 💖 | Created and Designed by Me 🌱✨
+</footer>
+
+<script>
+let focus=0;
+let cart=0;
+
+function increaseFocus(){
+focus++;
+document.getElementById("focusText").innerText="Focus Level: "+focus;
+let percent=Math.min(focus*10,100);
+document.getElementById("progress").style.width=percent+"%";
+
+if(focus>=10){
+document.getElementById("medal").innerText="🥇 Gold Focus Master!";
+}
+else if(focus>=5){
+document.getElementById("medal").innerText="🥈 Silver Focus Star!";
+}
+else if(focus>=2){
+document.getElementById("medal").innerText="🥉 Bronze Beginner!";
+}
+}
+
+function addCart(){
+cart++;
+document.getElementById("cart").innerText=cart;
+alert("Added to cart! 💖");
+}
+
+function checkout(){
+alert("Demo checkout page (school project) 💳✨");
+}
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
